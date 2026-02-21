@@ -1,21 +1,8 @@
 <?php 
-$age = mt_rand(1, 40);
+$age = mt_rand(1, 90);
 
-$tarifPlein = 8.30;
-$tarifReduit = 6.80;
-$tarifEnfant = 4.50;
-$supplement3D = 1.00;
-
-$montant = 0;
-if ($age >= 60 ){
-  $montant = $tarifReduit;
-}
-else if ($age > 16){
-  $montant = $tarifPlein;
-}
-else {
-  $montant = $tarifEnfant;
-}
+include 'calculTarif.php';
+$montant = calculTarif($age);
 
 ?>
 
@@ -123,10 +110,12 @@ else {
           </h3>
           <ul>
             <li class="prices__item">
-              <span class="prices__item-desc">.. ans</span> <span class="prices__item-value">.... &euro;</span>
-            </li>
-            <li class="prices__item">
-              <span class="prices__item-desc">.. ans</span> <span class="prices__item-value">.... &euro;</span>
+                <?php 
+                    for ($i=1; $i <= 99; $i++) { 
+                    $tarif = calculTarif($i);
+                    echo '<span class="prices__item-desc">'.$i.' ans</span> <span class="prices__item-value">'.$tarif.' &euro;</span><br>';
+                    }
+                ?>
             </li>
           </ul>
         </div>
