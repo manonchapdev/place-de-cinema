@@ -10,6 +10,9 @@
             <a href="tarifs.php">Tarifs</a>
           </li>
           <li class="header__menu-item">
+            <a href="ensalle.php">En salle</a>
+          </li>
+           <li class="header__menu-item">
             <a href="#">Nous contacter</a>
           </li>
         </ul>
