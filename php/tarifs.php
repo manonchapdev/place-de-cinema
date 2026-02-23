@@ -4,6 +4,11 @@ $age = mt_rand(1, 90);
 include 'calculTarif.php';
 $montant = calculTarif($age);
 
+$tarifsAbonnement = [
+  '5 places' => 10,
+  '5 places -25ans' => 20,
+];
+
 ?>
 
 <!DOCTYPE html>
@@ -63,13 +68,15 @@ $montant = calculTarif($age);
           <h3 class="prices__list-title">
             Abonnement
           </h3>
-          <ul>
+           <ul>
+            <?php foreach ($tarifsAbonnement as $libelle => $reduction) 
+            { 
+              ?>
+
             <li class="prices__item">
-              <span class="prices__item-desc">5 places</span> <span class="prices__item-value">-10%</span>
+              <span class="prices__item-desc"><?php echo $libelle; ?></span> <span class="prices__item-value">-<?php echo $reduction; ?>%</span>
             </li>
-            <li class="prices__item">
-              <span class="prices__item-desc">5 places -25ans </span> <span class="prices__item-value">-20%</span>
-            </li>
+            <?php } ?>
           </ul>
         </div>
       </div>

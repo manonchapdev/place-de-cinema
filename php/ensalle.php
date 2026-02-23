@@ -61,32 +61,12 @@ $films = [
     <section>
       <h2 class="page__title">Salles </h2>
       <ul>
-        <li><?php echo $rooms[0]; ?></li>
-        <li><?php echo $rooms[1]; ?></li>
-        <li><?php echo $rooms[2]; ?></li>
-        <li><?php echo $rooms[3]; ?></li>
-      </ul>
-    </section>
-    <section>
-      <h2 class="page__title">Salles </h2>
-      <ul>
         <?php for ($i = 0, $n = count($rooms); $i < $n; $i++): ?>
       <li><?= $rooms[$i]; ?></li>
     <?php endfor; ?>
       </ul>
     </section>
-    <section>
-      <h2 class="page__title">Salles ( PHP avec boucle )</h2>
-      <?php 
- 
-      $index = 0; ?>
-      <ul>
-        <?php while ($index < 4 ) { ?>
-        <li><?php echo $rooms[$index]; ?></li>
-        <?php $index++;  ?>
-        <?php } ?>
-      </ul>
-    </section>
+    
   </main>
   <footer class="footer">
     Cinéma Rodia - 42, avenue Foch, Haut-Cloques &copy; Tous droits réservés
